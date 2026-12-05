@@ -1,20 +1,19 @@
-# CEIBA II Web — CustomServiciosRS
+# Ceiba Linux — laboratorio CSRS
 
-Panel web de flota, GPS y cámaras para el entorno Ceiba II / WCMS5. Aplicación React/Vite con backend Express/TypeScript.
+Base de un servidor original de GPS y video para Linux. Esta rama contiene el laboratorio y herramientas de desarrollo. El protocolo y gateway MDVR siguen pendientes.
 
-## Desarrollo
-- Requisito: Node.js compatible con las dependencias en `package-lock.json`.
-- `npm ci`: instalar dependencias.
-- `npm run dev`: servidor de desarrollo.
-- `npm run lint`: comprobar TypeScript.
-- `npm run test:live`: pruebas del normalizador FLV.
-- `npm run build`: generar `dist/`.
-- `npm start`: ejecutar el bundle generado.
+```bash
+npm run check
+npm test
+npm start
+```
 
-## Configuración
-Copiar `.env.example` a `.env` y completar los valores del entorno. `JWT_SECRET`, `DES_KEY` y `DES_IV` son obligatorios. Las contraseñas no se guardan en Git.
+Requiere Node 24.22.1 o superior dentro de la rama 24.x. El servicio escucha en `127.0.0.1:3400`: `/health` devuelve 200 y `/ready` devuelve 503 mientras falta el adaptador MDVR.
 
-El frontend web usa `/api` en el mismo origen. El backend se conecta a WCMS5, ARMS, MySQL, Miratrans y al descargador según el entorno configurado. El servicio Windows de producción ejecuta `dist/server.cjs`; los cambios del código fuente requieren compilación y un despliegue deliberado.
+## Herramientas
 
-## Estado de módulos
-Algunas rutas de historial GPS, alertas y descargas del panel aún contienen datos de demostración. Revisar su procedencia antes de usarlas como registros reales. El servicio del descargador de video es un componente aparte y se integra mediante proxy.
+`bash scripts/bootstrap-tools.sh` prepara versiones fijadas de OpenCode 2.4.5, REA 7.0.0, Java 25 y Ghidra 12.2 en Linux x64 y comprueba las descargas. No configura claves ni inicia sesion en proveedores. No necesita Claude Code.
+
+Consulta [el trabajo local y en la nube](docs/CLOUD.md) y [los criterios de aceptacion](docs/acceptance.md).
+
+Esta rama de desarrollo mantiene sus archivos Linux en la raiz; no reemplaza la rama principal ni los servicios existentes. Las muestras y resultados privados permanecen en el laboratorio local y no forman parte del repositorio.
