@@ -11,3 +11,10 @@ Desarrollar un sistema original de GPS y video que funcione en Linux. El gateway
 - La prueba de salud valida el arranque; la compatibilidad MDVR requiere pruebas con un equipo de banco.
 - No trasladar tokens de ChatGPT, Codex, OpenCode o Muse entre maquinas. Usar el inicio de sesion propio de cada cliente.
 - Conservar evidencia antes de cerrar o reiniciar una investigacion REA.
+
+## Ejecucion desde ChatGPT de escritorio o OpenCode en Windows
+
+El codigo activo reside en Linux. Para ejecutar verificaciones desde una shell Windows usar:
+`wsl.exe -d CeibaLinuxLab -u ceibalab -- bash -lc 'cd /home/ceibalab/workspace && npm run check && npm test'`.
+No interpretar una prueba ejecutada por Node de Windows como validacion de Linux.
+En Codex Cloud, ejecutar los comandos directamente en la shell Linux del entorno.
